@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Secure Data Transmission Using RSA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-lock"></i> Secure Data Transmission Using RSA</h1>
+            <p>RSA Algorithm Simulation & Demonstration</p>
+        </header>
+
+        <!-- Problem Statement -->
+        <section class="card">
+            <h2><i class="fas fa-exclamation-triangle"></i> Problem Statement</h2>
+            <p>
+                Secure transmission of sensitive data over insecure networks using
+                public-key cryptography (RSA Algorithm).
+            </p>
+        </section>
+
+        <!-- RSA Concept -->
+        <section class="card">
+            <h2><i class="fas fa-lightbulb"></i> RSA Concept</h2>
+            <ul>
+                <li>Uses prime numbers</li>
+                <li>Public Key (e, n)</li>
+                <li>Private Key (d, n)</li>
+                <li>Encryption & Decryption using modular arithmetic</li>
+            </ul>
+        </section>
+
+        <!-- Simulation -->
+        <section class="card simulation">
+            <h2><i class="fas fa-magic"></i> RSA Simulation</h2>
+
+            {% if error %}
+            <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <textarea name="message" placeholder="Enter your message..." required>
+{{ request.form.message if request.form else '' }}
+                </textarea>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-rocket"></i> Encrypt & Decrypt
+                </button>
+            </form>
+
+            {% if encrypted %}
+            <div class="results">
+
+                <div class="result-item">
+                    <h3>🔑 Public Key</h3>
+                    <pre>e: {{ keys.e }}</pre>
+                    <pre>n: {{ keys.n }}</pre>
+                </div>
+
+                <div class="result-item">
+                    <h3>🛡 Private Key</h3>
+                    <pre>d: {{ keys.d }}</pre>
+                </div>
+
+                <div class="result-item">
+                    <h3>🔐 Encrypted Message</h3>
+                    <textarea readonly>{{ encrypted }}</textarea>
+                </div>
+
+                <div class="result-item success">
+                    <h3>🔓 Decrypted Message</h3>
+                    <div class="decrypted-message">{{ decrypted }}</div>
+                </div>
+
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- Applications -->
+        <section class="card">
+            <h2><i class="fas fa-globe"></i> Applications</h2>
+            <ul>
+                <li>HTTPS / SSL</li>
+                <li>Email Encryption</li>
+                <li>Digital Signatures</li>
+                <li>Secure Banking</li>
+            </ul>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built using Flask + RSA Cryptography</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
